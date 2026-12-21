@@ -7,6 +7,7 @@ import {
   type GalleryItem,
 } from '../data/astralisData';
 import { CosmicImage } from './CosmicImage';
+import { GallerySchematic } from './GallerySchematic';
 
 export function GallerySection() {
   const [filter, setFilter] = useState<GalleryCategory>('all');
@@ -100,12 +101,19 @@ export function GallerySection() {
                 aria-label={`${item.title} 크게 보기`}
               >
                 <div className="aspect-[4/3] overflow-hidden bg-dark-surface-container-lowest">
-                  <CosmicImage
-                    src={item.image}
-                    alt={item.alt}
-                    fallbackLabel={item.title}
-                    className="w-full h-full object-cover transition-transform duration-hover-glow group-hover:scale-105"
-                  />
+                  {item.schematic ? (
+                    <GallerySchematic
+                      variant={item.schematic}
+                      className="transition-transform duration-hover-glow group-hover:scale-105"
+                    />
+                  ) : (
+                    <CosmicImage
+                      src={item.image ?? ''}
+                      alt={item.alt}
+                      fallbackLabel={item.title}
+                      className="w-full h-full object-cover transition-transform duration-hover-glow group-hover:scale-105"
+                    />
+                  )}
                 </div>
                 <figcaption className="p-gutter-md flex items-center justify-between gap-gutter-sm">
                   <span className="font-title text-title-md text-dark-on-surface">{item.title}</span>
@@ -149,12 +157,16 @@ export function GallerySection() {
             </div>
 
             <div className="relative aspect-[16/10] bg-dark-surface-container-lowest">
-              <CosmicImage
-                src={selectedItem.image}
-                alt={selectedItem.alt}
-                fallbackLabel={selectedItem.title}
-                className="w-full h-full object-cover"
-              />
+              {selectedItem.schematic ? (
+                <GallerySchematic variant={selectedItem.schematic} />
+              ) : (
+                <CosmicImage
+                  src={selectedItem.image ?? ''}
+                  alt={selectedItem.alt}
+                  fallbackLabel={selectedItem.title}
+                  className="w-full h-full object-cover"
+                />
+              )}
               {visibleItems.length > 1 && (
                 <>
                   <button

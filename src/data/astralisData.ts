@@ -1,3 +1,10 @@
+import heroGalaxyImg from '../assets/images/hero_jwst_galaxy_1797861324163.jpg';
+import solarSystemImg from '../assets/images/content_solar_system_1797861327228.jpg';
+import galaxyClustersImg from '../assets/images/content_galaxy_clusters_1797861325895.jpg';
+import globularClusterImg from '../assets/images/content_globular_cluster_1797861328578.jpg';
+import blackHoleImg from '../assets/images/content_black_hole_1797861329259.jpg';
+import highlightDomeImg from '../assets/images/highlight_jwst_dome_1797861327562.jpg';
+
 export interface NavItem {
   label: string;
   href: string;
@@ -58,7 +65,8 @@ export interface GalleryItem {
   title: string;
   tag: string;
   alt: string;
-  image: string;
+  image?: string;
+  schematic?: 'architecture' | 'dome' | 'optics';
   description: string;
 }
 
@@ -75,11 +83,9 @@ export interface LegalDoc {
   sections: { heading: string; body: string }[];
 }
 
-export const HERO_IMAGE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrCdQ5vcCVsZl6SdP01ScYRQR_bUhhZxYzmsQR4fQha6m1-RXrKDm7ZPT8xZOv6w9VGpVsQ7dAxmboaRHbK36VMI7AlMBYl8FsD2J4WNf0Tk-j7WsiKxII_D4CIJTcD9lYkn7yvbc0V7zui-hKvwlnFcgDomJ9d_63Ld7xZc_Ir_iyI9q4QjMB9Vn4CAl6sUvC4voq0c3dW95hWd-WGqIJ2KGmldRrPzUu_vBy-8IXD0IDMWaTGNYn-dsaHY';
+export const HERO_IMAGE = heroGalaxyImg;
 
-export const HIGHLIGHT_IMAGE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrAKT8-4Hd6_UhHRFQBCHf9Qtuxg1K7GMVwejj4lwKs7M9ZNzLPElw6p-vzAOuXpo5JwiPSkmlDdOcIFZ1Is2KprbfcJbsW_18ZoyTPUVmcd_tpOGmShqbxV_NfAMhwUZ_THlPYmiM9w4Hy8-sOyoWztoEhJKpxC0OXaPX3LzFww9-JjQ-ZnVM-42V9CxchnuYsZJ4Z05oGVKn-djZM93BqvR-kCeBl85isNkiVW2O9uJ54bQQVphQqKnExsc4ls';
+export const HIGHLIGHT_IMAGE = highlightDomeImg;
 
 export const NAV_ITEMS: NavItem[] = [
   { label: '핵심 가치', href: '#values' },
@@ -125,8 +131,7 @@ export const LINEUP_PROGRAMS: LineupProgram[] = [
     description: '행성과 태양의 궤도를 실시간 라이브로 관측하며 태양계 경계를 비행합니다.',
     distance: '4.5B km',
     mode: 'Orbit · Live 8K',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDoZ8mUG2N7gLv3xk3ogOP4vzbn5cjSLTpmFywWtLUFi1YoIR_tnj7T8My67Qz0PnX2i2vdx6PH51nJHMIkuCZq760vpPSFCayiVAlzPqV7Y8ldmYrsrwS__mQj32Vl6VeqsMatINGTKfkHjnHPiBjRbOtH8XEHZM2WGp0QbJ1bw_ibzYQbcWvjvGFJeqZzDLasZDxQchYDGeS_0wsEW4M7bPDY4WujlqRUpJYappeZVswLVHfGi76eATdb351BHA',
+    image: solarSystemImg,
     alt: '딥 스페이스 태양계 궤도 시뮬레이션',
     duration: '55분 (상영 40분 + 라이브 해설 15분)',
     schedule: ['10:30', '13:30', '16:30'],
@@ -140,8 +145,7 @@ export const LINEUP_PROGRAMS: LineupProgram[] = [
     description: '수천 개의 은하가 거대한 중력 필라멘트로 얽힌 우주 거대 구조를 체험합니다.',
     distance: '2.4B ly',
     mode: 'Supercluster · JWST',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDm96FzOrD-plAGHD2ITfGSkym7WLsDB16OgJlOlS0dXq5cbYthGXKX-dcOLseO2WMx2unKtEzKlCu8wx8rPf36pwmHbwCZ6Sso86yJ0FhGjndNe_XfUedkrvpGvpa475DrNbpBPuYEgoy7RZh3SvshqVCTcL9CzmtBNzlSm1tjbqa7YYUmAXGtSj01-R4ibdjKk1qbxlmtEjN3KoEvb7Ws_8HhRd5QzVbnX8letTOu-JNAnk0Dj4vPbiQBDrvUCyu6mQ',
+    image: galaxyClustersImg,
     alt: '수천 개의 은하가 얽힌 은하단',
     duration: '55분 (상영 40분 + 라이브 해설 15분)',
     schedule: ['11:30', '14:30', '18:00'],
@@ -155,8 +159,7 @@ export const LINEUP_PROGRAMS: LineupProgram[] = [
     description: '수십만 개의 고대 항성이 구형으로 밀집해 빛나는 성단의 장관을 감상합니다.',
     distance: '25,000 ly',
     mode: '300K Stars · Optical',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAFV0aDhG_wjR14eQp1BvhxhuyTutnITS7infVHrqHhbSeNwPDDvaIfl-DMlWhQ5sJ4gFB3_xjk0qZlYI4jHoa-HU5yMzmzza9NChOvIQWkdJeEwc8Zazec_UmLmk7X76grkUgFQNK0Qflvu-ljvRS0L0gjJCHM4F15GZnFx4bj-4FfZeXLm36oN5GHQAD4jpYki0GQMcNPxhw03j_VJJcocC-HsgzgVrHA9h4Uzh4NG23nFtkNgGGC7pMfa6JcLLQiaSs',
+    image: globularClusterImg,
     alt: '수십만 개의 별이 밀집한 구상성단',
     duration: '55분 (상영 40분 + 라이브 해설 15분)',
     schedule: ['12:30', '15:30', '19:00'],
@@ -170,8 +173,7 @@ export const LINEUP_PROGRAMS: LineupProgram[] = [
     description: '강착 원반의 빛과 중력 렌즈가 만들어내는 극한의 시공간 굴곡 시뮬레이션.',
     distance: '55M ly',
     mode: 'Horizon · Relativistic',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBFP7MYxNwPkE1hy28jFkpLy1dGaK5HxltHMcuuMdLcptBxvF00I_i-OIGnDeIQaujbBS8ttgj4mmdtXfXWbQ-_8c8apFKQZaEWoaARIDZFH0EfETjAzyXWa8AOzRCfsTM_OQwCksymSPOpvy38n_vGOfZPcerOExP6_9EPA50sMhRuJ2_q-q5ajZhWs13_GWhnAdD2OVZbhymar7paUjNmslcR74JszzZlyfTEtptJoL-ZiX70MKPCqP8C3A',
+    image: blackHoleImg,
     alt: '심연의 블랙홀 사건의 지평선 시뮬레이션',
     duration: '55분 (상영 40분 + 라이브 해설 15분)',
     schedule: ['14:00', '17:00', '20:00'],
@@ -252,9 +254,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'architecture',
     title: '티타늄 돔 외관 아키텍처',
     tag: 'ARCHITECTURE',
-    alt: '미래지향적 티타늄 플라네타리움 외관',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCiDJIhAqYX8MOxsG58kd9anc2PaFYWnzWiYdWI5lqm9FMWIVyMmUlpjVjoqhKakgopWoTxwPxg3k3NMETBXoAobfuxQkWEPN7_lVi3LcjdK-zdz_Vbr586-ArCeBDVFeUX3wYirRBDuY89ukmcQyzYlehpgdC1DdRau46lpAwE6w783xkd-veESgcbcCK4fTTKU2ppNG0bWDX-RV0ZPKYIZFURSeB5ZcNnAzpb_JqPKEpwiXHagtgsDNQ3ONPPvA',
+    alt: '미래지향적 티타늄 플라네타리움 외관 도면',
+    schematic: 'architecture',
     description: '빛 공해를 최소화하고 밤하늘의 곡선을 닮은 이중 곡면 티타늄 쉘 구조의 본관 외관입니다.',
   },
   {
@@ -262,9 +263,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'dome',
     title: '360° 이머시브 돔 시어터',
     tag: '360° VIEW',
-    alt: '돔 실내 360도 전경 및 리클라이닝 좌석',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAPHMbqSqUCHq5OytthrNaTTjK5f7HDRX2BEjajYpPVpFEvfZFXa_kmnAowTgyH1D8QIOpc9yODsC5AlGbLaJOquaxhtFsCP1ubkAjv_3J02vkXtZT1IyXMaTa0MOEd_WMmoABmSrQ7KVRc0hrVeh3xA5oQ0WSWNL2Pk9vOa2bO9uAfoqm0N9jyv_DkB_W2U7PB6vbM7brJyhM20fjEgi0B5dln4Am0fl-gUQtcplCxYD-nfhGnwj0Cglle',
+    alt: '돔 실내 360도 전경 및 구형 투영 구조도',
+    schematic: 'dome',
     description: '전 좌석 리클라이닝 무중력 각도 조절과 이음새 없는 마이크로 퍼포레이션 스크린으로 완성된 돔 내부입니다.',
   },
   {
@@ -272,9 +272,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'deepspace',
     title: '8K 레이저 광학 투영 렌즈',
     tag: 'OPTICS',
-    alt: '8K 레이저 광학 투영기 디테일',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrC0iCmUi7ddd_PaQnEkthqpSjJ4HDiCbfH16TPEdqmbI0HcHtkgFOHOXf03gF6J6kHis8scAy2XRUhOO0wKO-hGoRcgkw9HhqbRtNlIhWWv_bIJsuV5MnXhS_eyhFavUEXHpUijsSCaKZXhADsvddESY-MBQhCThPei-iqtZxHOAoiFn3cRMWLxS3r0FwK5uWQsEvpVJVeY4EsjM1Fu7wFdtHwr6mKog-HlFmnu1m62oMFLCNj4gQv9b7VYB87te4Gi9g',
+    alt: '8K 레이저 광학 투영기 렌즈 구조도',
+    schematic: 'optics',
     description: '초광각 어안 렌즈와 RGB 레이저 광원을 결합해 1,000,000:1 명암비의 별빛을 투사합니다.',
   },
   {
@@ -283,8 +282,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: '원시 은하단 딥필드 관측',
     tag: 'DEEP SPACE',
     alt: '딥스페이스 은하단 적외선 관측 샷',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDm96FzOrD-plAGHD2ITfGSkym7WLsDB16OgJlOlS0dXq5cbYthGXKX-dcOLseO2WMx2unKtEzKlCu8wx8rPf36pwmHbwCZ6Sso86yJ0FhGjndNe_XfUedkrvpGvpa475DrNbpBPuYEgoy7RZh3SvshqVCTcL9CzmtBNzlSm1tjbqa7YYUmAXGtSj01-R4ibdjKk1qbxlmtEjN3KoEvb7Ws_8HhRd5QzVbnX8letTOu-JNAnk0Dj4vPbiQBDrvUCyu6mQ',
+    image: galaxyClustersImg,
     description: '수십억 광년 거리의 은하들이 만들어내는 중력 렌즈 아크를 고감도 적외선 스펙트럼으로 시각화했습니다.',
   },
   {
@@ -293,8 +291,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: '초대질량 블랙홀 강착 원반',
     tag: 'SIMULATION',
     alt: '사건의 지평선 중력 렌즈 샷',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBFP7MYxNwPkE1hy28jFkpLy1dGaK5HxltHMcuuMdLcptBxvF00I_i-OIGnDeIQaujbBS8ttgj4mmdtXfXWbQ-_8c8apFKQZaEWoaARIDZFH0EfETjAzyXWa8AOzRCfsTM_OQwCksymSPOpvy38n_vGOfZPcerOExP6_9EPA50sMhRuJ2_q-q5ajZhWs13_GWhnAdD2OVZbhymar7paUjNmslcR74JszzZlyfTEtptJoL-ZiX70MKPCqP8C3A',
+    image: blackHoleImg,
     description: '상대론적 도플러 효과와 시공간 왜곡을 실시간으로 계산해 구현한 사건의 지평선 시뮬레이션 장면입니다.',
   },
   {
@@ -303,8 +300,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'JWST 성운 실시간 투영',
     tag: 'DOME LIVE',
     alt: '실시간 성운 투영 돔 내부',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAKT8-4Hd6_UhHRFQBCHf9Qtuxg1K7GMVwejj4lwKs7M9ZNzLPElw6p-vzAOuXpo5JwiPSkmlDdOcIFZ1Is2KprbfcJbsW_18ZoyTPUVmcd_tpOGmShqbxV_NfAMhwUZ_THlPYmiM9w4Hy8-sOyoWztoEhJKpxC0OXaPX3LzFww9-JjQ-ZnVM-42V9CxchnuYsZJ4Z05oGVKn-djZM93BqvR-kCeBl85isNkiVW2O9uJ54bQQVphQqKnExsc4ls',
+    image: highlightDomeImg,
     description: '제임스 웹 우주 망원경의 최신 관측 데이터가 실시간으로 360도 돔 스크린에 펼쳐지는 라이브 세션입니다.',
   },
 ];
