@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Brand & Accent */
+  --color-accent: #22D3EE;
+  --color-cosmic-silver: #E2E8F0;
+
+  /* Light Palette */
+  --color-light-primary: #006877;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #22D3EE;
+  --color-light-on-primary-container: #005763;
+  --color-light-secondary: #33656F;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #B8EBF7;
+  --color-light-on-secondary-container: #3A6B76;
+  --color-light-tertiary: #835400;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #FFB13B;
+  --color-light-on-tertiary-container: #6E4600;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F4FAFC;
+  --color-light-on-background: #161D1E;
+  --color-light-surface: #F4FAFC;
+  --color-light-surface-dim: #D4DBDD;
+  --color-light-surface-bright: #F4FAFC;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #EEF5F7;
+  --color-light-surface-container: #E8EFF1;
+  --color-light-surface-container-high: #E3E9EB;
+  --color-light-surface-container-highest: #DDE4E5;
+  --color-light-on-surface: #161D1E;
+  --color-light-surface-variant: #D7E5E9;
+  --color-light-on-surface-variant: #3C494C;
+  --color-light-outline: #6C797D;
+  --color-light-outline-variant: #BBC9CD;
+  --color-light-inverse-surface: #2B3233;
+  --color-light-inverse-on-surface: #EBF2F4;
+  --color-light-inverse-primary: #2FD9F4;
+
+  /* Dark Palette */
+  --color-dark-primary: #8AEBFF;
+  --color-dark-on-primary: #00363E;
+  --color-dark-primary-container: #22D3EE;
+  --color-dark-on-primary-container: #005763;
+  --color-dark-secondary: #9DCFDA;
+  --color-dark-on-secondary: #00363E;
+  --color-dark-secondary-container: #1B5059;
+  --color-dark-on-secondary-container: #8FC0CC;
+  --color-dark-tertiary: #FFD6A3;
+  --color-dark-on-tertiary: #462B00;
+  --color-dark-tertiary-container: #FFB13B;
+  --color-dark-on-tertiary-container: #6E4600;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #0E1416;
+  --color-dark-on-background: #DDE4E5;
+  --color-dark-surface: #0E1416;
+  --color-dark-surface-dim: #0E1416;
+  --color-dark-surface-bright: #343A3C;
+  --color-dark-surface-container-lowest: #090F11;
+  --color-dark-surface-container-low: #161D1E;
+  --color-dark-surface-container: #1A2122;
+  --color-dark-surface-container-high: #242B2D;
+  --color-dark-surface-container-highest: #2F3638;
+  --color-dark-on-surface: #DDE4E5;
+  --color-dark-surface-variant: #3C494C;
+  --color-dark-on-surface-variant: #BBC9CD;
+  --color-dark-outline: #859397;
+  --color-dark-outline-variant: #3C494C;
+  --color-dark-inverse-surface: #DDE4E5;
+  --color-dark-inverse-on-surface: #2B3233;
+  --color-dark-inverse-primary: #006877;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-gutter-2xl: 48px;
+  --spacing-section: 96px;
+  --spacing-page-margin: 24px;
+
+  /* Fonts */
+  --font-display: "Albert Sans", "Noto Sans KR", sans-serif;
+  --font-headline: "Albert Sans", "Noto Sans KR", sans-serif;
+  --font-title: "Albert Sans", "Noto Sans KR", sans-serif;
+  --font-body: "Commissioner", "Noto Sans KR", sans-serif;
+  --font-label: "Commissioner", "Noto Sans KR", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  /* Type Scale */
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 68px;
+  --text-display-lg--letter-spacing: 0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 42px;
+  --text-display-lg-mobile--letter-spacing: 0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-display-md: 44px;
+  --text-display-md--line-height: 54px;
+  --text-display-md--letter-spacing: 0.5px;
+  --text-display-md--font-weight: 700;
+
+  --text-display-md-mobile: 28px;
+  --text-display-md-mobile--line-height: 36px;
+  --text-display-md-mobile--letter-spacing: 0.25px;
+  --text-display-md-mobile--font-weight: 700;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 46px;
+  --text-headline-lg--letter-spacing: 0.5px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-lg-mobile: 24px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: 0.25px;
+  --text-headline-lg-mobile--font-weight: 600;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: 0.25px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: 0.25px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0.15px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 26px;
+  --text-body-lg--letter-spacing: 0.15px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--letter-spacing: 0.15px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.5px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.8px;
+  --text-label-sm--font-weight: 500;
+
+  /* Transitions */
+  --transition-duration-state-change: 150ms;
+  --transition-duration-surface-enter: 300ms;
+  --transition-duration-surface-exit: 200ms;
+  --transition-duration-hover-glow: 250ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+  --ease-hover-glow: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  body {
+    font-family: "Commissioner", "Noto Sans KR", sans-serif;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display,
+  .font-headline,
+  .font-title {
+    font-family: "Albert Sans", "Noto Sans KR", sans-serif;
+    word-break: keep-all;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

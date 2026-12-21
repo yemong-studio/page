@@ -1,0 +1,6 @@
+{
+  "name": "ASTRALIS Planetarium",
+  "description": "시공간을 넘어, 우주의 시공간에 빠져들다. 최첨단 8K 레이저 광학 투영 시스템으로 펼쳐지는 초고화질 천문 인터랙티브 익스피리언스.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
